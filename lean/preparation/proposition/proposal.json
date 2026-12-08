@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The normalization is $A(0)=0$ and $[x]A(x)=1$",
+      "id": "normalized-series",
+      "lean_fragment": "PowerSeries.constantCoeff A = 0 ∧ PowerSeries.coeff 1 A = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A(3x^2)=2x^2+A(x)^2-2A(x)^3.",
+      "id": "generating-equation",
+      "lean_fragment": "A.subst (3 * PowerSeries.X ^ 2) = 2 * PowerSeries.X ^ 2 + A ^ 2 - 2 * A ^ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a normalized series satisfying the generating equation exists",
+      "id": "existence",
+      "lean_fragment": "(∃ A : PowerSeries ℚ, A389475FormulaFourB.IsGF A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A(x)^2\\equiv x^2+2A(x^3)\\pmod{3}",
+      "id": "square-congruence",
+      "lean_fragment": "PowerSeries.coeff n (A ^ 2 - (PowerSeries.X ^ 2 + 2 * A.subst (PowerSeries.X ^ 3)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every such series and every integer $n\\ge 0$, there is an integer $m\\in\\mathbb{Z}$",
+      "id": "all-coefficients-integer-multiple",
+      "lean_fragment": "∀ n : ℕ,\n      ∃ m : ℤ,",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6d9c491e39dee39ce86b3165614953e35894abae",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement gives existence of the normalized rational formal power series and identifies the residue of every square coefficient using the generating series.",
+      "credit": "Paul D. Hanna proposed Formula (4.b) in OEIS A389475 on October 26, 2025. The pinned TrureTuring declaration FormulaFourB.resultFourB supplies a complete formal proof.",
+      "motivation": "Formula (4.b) asks whether the generating series determines the residues of its square through substitution at x cubed and a correction in degree two.",
+      "statement": "Show that a normalized series satisfying the generating equation exists and that every such series satisfies the coefficientwise congruence\n$$A(x)^2\\equiv x^2+2A(x^3)\\pmod{3}.$$ In other words, for every such series and every integer $n\\ge 0$, there is an integer $m\\in\\mathbb{Z}$ such that\n$$[x^n]\\bigl(A(x)^2-x^2-2A(x^3)\\bigr)=3m.$$",
+      "title": "Hanna’s square congruence modulo 3 in OEIS A389475, Formula (4.b)"
+    },
+    "zh": {
+      "contribution": "Lean 命题断言满足生成方程的归一化有理形式幂级数存在，并逐系数给出每个此类级数的平方模 3 同余。",
+      "credit": "Paul D. Hanna 于 2025 年 10 月 26 日在 OEIS A389475 中提出第（4.b）式。所引固定版本的 TrureTuring 声明 FormulaFourB.resultFourB 给出完整形式化证明。",
+      "motivation": "第（4.b）式询问能否由生成级数代入 x 的三次幂，再加上二次项的修正，确定平方级数的系数模 3 余数。",
+      "statement": "证明满足生成方程的归一化级数存在，且每个这样的级数都满足逐系数同余\n$$A(x)^2\\equiv x^2+2A(x^3)\\pmod{3}.$$ 也就是说，对每个这样的级数和每个整数 $n\\ge 0$，都存在整数 $m\\in\\mathbb{Z}$ 使得\n$$[x^n]\\bigl(A(x)^2-x^2-2A(x^3)\\bigr)=3m.$$",
+      "title": "Hanna 在 OEIS A389475 第（4.b）式提出的平方模 3 同余"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-084639-5615-OEISA389475HannaFormulaFourB",
+  "review_scope": {
+    "boundary_cases": "Degree zero is included and all three constant coefficients in the difference vanish. At degree two the square coefficient equals one and cancels the x^2 term. There is no truncation or lower bound on n.",
+    "correspondence": {
+      "conclusion": "A normalized solution exists. For every normalized solution and every natural coefficient index n there is an integer m with [x^n](A(x)^2 - x^2 - 2A(x^3)) = 3m.",
+      "correspondence": "PowerSeries.subst substitutes the indicated zero-constant-term monomials. The coefficient difference is rational and is required to equal three times an integer cast to that field. The frozen English and Chinese statements agree with this interpretation.",
+      "definitions": "Formula (1) and the preceding generating-series definition determine A using the offset 1 and the expansion beginning x + x^2 + 7*x^3 + 17*x^4.",
+      "hypotheses": "A is a rational formal power series with constant coefficient zero and linear coefficient one, satisfying A(3x^2) = 2x^2 + A(x)^2 - 2A(x)^3.",
+      "reviewer": "site-review-4zDrEuTxIsQjYRVk59ZIniQhux2-CMcqsQP4ReIDUsw",
+      "scope": "The target covers all coefficients of Formula (4.b) for the source series. Formula (4.a) states the cube congruence for the same generating series. The reversion and coefficient identities in Formulas (2), (3.a) and (3.b) are background.",
+      "source_statement": "OEIS A389475 revision 8, Formula (4.b), states A(x)^2 == x^2 + 2*A(x^3) (mod 3) and labels it a conjecture."
+    },
+    "dependencies": "The frozen target imports Mathlib.RingTheory.PowerSeries.Substitution. The recorded TrureTuring proof uses triangular lifting, uniqueness and Frobenius in characteristic three at commit 83f09341cbb0bcc9a12ebf34cc5329ef751faf20.",
+    "domains": "PowerSeries over the rational numbers, coefficient indices in the natural numbers, and divisibility witnesses in the integers.",
+    "nonvacuity": "Existence is explicit in the frozen target. The upstream proof constructs an integral normalized series and proves that every normalized rational solution agrees with it.",
+    "preparer": "site-publication-6d9c491e39dee39ce86b3165614953e35894abae",
+    "reviewer": "site-review-4zDrEuTxIsQjYRVk59ZIniQhux2-CMcqsQP4ReIDUsw",
+    "source_sha256": "7db175bb9667dc6289cdfa5f6b03da923d1b0a49e20c43fc79cc2eceef37e060",
+    "target_digest": "e363149e83f24957f107f404d444390863707caa5dbc2124b0fd73c0029785be"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A389475, revision 8, Formula (%F), (4.b). The generating equation is in Formula (1), with normalization in Example (%e) and Offset (%O).",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna proposed Formula (4.b) in OEIS A389475 on October 26, 2025. The TrureTuring project proves the full normalized coefficientwise statement in D5.S1.Recurrence.Invariants.HannaTripleSquareFrobeniusModThree.FormulaFourB.resultFourB at commit 83f09341cbb0bcc9a12ebf34cc5329ef751faf20.",
+    "revision": "6d9c491e39dee39ce86b3165614953e35894abae",
+    "sha256": "7db175bb9667dc6289cdfa5f6b03da923d1b0a49e20c43fc79cc2eceef37e060"
+  },
+  "source_digest": "7db175bb9667dc6289cdfa5f6b03da923d1b0a49e20c43fc79cc2eceef37e060",
+  "sources": {
+    "README.md": {
+      "sha256": "7db175bb9667dc6289cdfa5f6b03da923d1b0a49e20c43fc79cc2eceef37e060"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Substitution\n\n/-- The normalized generating equation in OEIS A389475. -/\ndef A389475FormulaFourB.IsGF (A : PowerSeries ℚ) : Prop :=\n  PowerSeries.constantCoeff A = 0 ∧ PowerSeries.coeff 1 A = 1 ∧\n    A.subst (3 * PowerSeries.X ^ 2) = 2 * PowerSeries.X ^ 2 + A ^ 2 - 2 * A ^ 3\n\n/-- OEIS A389475, Formula (4.b), at every coefficient of every normalized solution. -/\ndef wishpool_target_prop : Prop :=\n  (∃ A : PowerSeries ℚ, A389475FormulaFourB.IsGF A) ∧\n    ∀ A : PowerSeries ℚ, A389475FormulaFourB.IsGF A → ∀ n : ℕ,\n      ∃ m : ℤ,\n        PowerSeries.coeff n (A ^ 2 - (PowerSeries.X ^ 2 + 2 * A.subst (PowerSeries.X ^ 3))) =\n          (3 : ℚ) * (m : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "e363149e83f24957f107f404d444390863707caa5dbc2124b0fd73c0029785be"
+  },
+  "target_id": "proposition"
+}
