@@ -24,6 +24,30 @@
           "value": "这条同余由原级数代入 $x^3$ 后的系数的两倍及 $x^2$ 项确定平方级数在所有次数上的系数模 3 余数。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree zero is included and all three constant coefficients in the difference vanish. At degree two the square coefficient equals one and cancels the x^2 term. There is no truncation or lower bound on n.",
+        "correspondence": {
+          "conclusion": "A normalized solution exists. For every normalized solution and every natural coefficient index n there is an integer m with [x^n](A(x)^2 - x^2 - 2A(x^3)) = 3m.",
+          "correspondence": "PowerSeries.subst substitutes the indicated zero-constant-term monomials. The coefficient difference is rational and is required to equal three times an integer cast to that field. The frozen English and Chinese statements agree with this interpretation.",
+          "definitions": "Formula (1) and the preceding generating-series definition determine A using the offset 1 and the expansion beginning x + x^2 + 7*x^3 + 17*x^4.",
+          "hypotheses": "A is a rational formal power series with constant coefficient zero and linear coefficient one, satisfying A(3x^2) = 2x^2 + A(x)^2 - 2A(x)^3.",
+          "reviewer": "site-review-4zDrEuTxIsQjYRVk59ZIniQhux2-CMcqsQP4ReIDUsw",
+          "scope": "The target covers all coefficients of Formula (4.b) for the source series. Formula (4.a) states the cube congruence for the same generating series. The reversion and coefficient identities in Formulas (2), (3.a) and (3.b) are background.",
+          "source_statement": "OEIS A389475 revision 8, Formula (4.b), states A(x)^2 == x^2 + 2*A(x^3) (mod 3) and labels it a conjecture."
+        },
+        "dependencies": "The frozen target imports Mathlib.RingTheory.PowerSeries.Substitution. The recorded TrureTuring proof uses triangular lifting, uniqueness and Frobenius in characteristic three at commit 83f09341cbb0bcc9a12ebf34cc5329ef751faf20.",
+        "domains": "PowerSeries over the rational numbers, coefficient indices in the natural numbers, and divisibility witnesses in the integers.",
+        "evidence": {
+          "audit_sha256": "f988939dad4f6b0d12d9cb48e11081c156cfdd8da9f76322f15203dadd7de5be",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d5a48d723b2e41bbf5e3058b2144cc795a96bbac86c6ed49a002b8b7edf7a746"
+        },
+        "nonvacuity": "Existence is explicit in the frozen target. The upstream proof constructs an integral normalized series and proves that every normalized rational solution agrees with it.",
+        "preparer": "site-publication-6d9c491e39dee39ce86b3165614953e35894abae",
+        "reviewer": "site-review-4zDrEuTxIsQjYRVk59ZIniQhux2-CMcqsQP4ReIDUsw",
+        "source_sha256": "7db175bb9667dc6289cdfa5f6b03da923d1b0a49e20c43fc79cc2eceef37e060",
+        "target_digest": "e363149e83f24957f107f404d444390863707caa5dbc2124b0fd73c0029785be"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "6d9c491e39dee39ce86b3165614953e35894abae",
         "sha256": "7db175bb9667dc6289cdfa5f6b03da923d1b0a49e20c43fc79cc2eceef37e060"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e363149e83f24957f107f404d444390863707caa5dbc2124b0fd73c0029785be"
     }
   }
