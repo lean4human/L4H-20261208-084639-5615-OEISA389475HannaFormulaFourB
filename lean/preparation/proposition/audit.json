@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The sequence begins at index 1. The corresponding formal series has zero degree-zero coefficient.",
+      "clause": "normalized-series",
+      "conclusion": "The predicate selects the source normalization together with the equation.",
+      "definitions": "PowerSeries.constantCoeff A is the coefficient of x^0. PowerSeries.coeff 1 A is the coefficient of x.",
+      "dependencies": "Mathlib coefficients and constant term.",
+      "hypotheses": "The offset supplies A(0)=0 and the displayed series supplies [x]A=1.",
+      "nonvacuity": "Triangular lifting constructs a series with both specified coefficients.",
+      "quantifiers": "The conditions apply to each rational formal power series in the existence and universal clauses.",
+      "scope_and_credit": "OEIS A389475 revision 8, Offset and Example. The first displayed higher coefficients identify the sequence in the prose.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inner argument has constant coefficient zero and positive order. The degree-two leading terms satisfy 3=2+1.",
+      "clause": "generating-equation",
+      "conclusion": "The three terms on the right have coefficients 2, 1 and -2 with precisely the source exponents.",
+      "definitions": "The formal substitution has inner argument 3 times X squared. Powers on the right use multiplication of power series.",
+      "dependencies": "Mathlib formal substitution and the commutative ring of rational power series.",
+      "hypotheses": "The equation is imposed together with the source normalization over the rationals.",
+      "nonvacuity": "The triangular recursion has diagonal -2 and yields a normalized rational series.",
+      "quantifiers": "The equality holds in the power series ring and hence in each coefficient.",
+      "scope_and_credit": "Paul D. Hanna's Formula (1) in A389475, repeated in its displayed Example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The existence conjunct ensures the subsequent implication has an instance.",
+      "clause": "existence",
+      "conclusion": "The source series exists as stated in the frozen manuscript.",
+      "definitions": "IsGF is the conjunction of normalization and the source equation.",
+      "dependencies": "The imported settling declaration includes the witness in its first conjunct.",
+      "hypotheses": "The underlying series is specified by Formula (1), offset and first coefficient.",
+      "nonvacuity": "The fixed proof supplies its witness through rational_spec after constructing the normalized integral series.",
+      "quantifiers": "The existential quantifier ranges over rational formal power series.",
+      "scope_and_credit": "The OEIS entry gives an implicitly defined series and displayed coefficients. The frozen statement makes existence explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree four gives 15 for the displayed series, a multiple of three. The target ranges over arbitrary degree.",
+      "clause": "square-congruence",
+      "conclusion": "The exact difference from Formula (4.b) has each coefficient divisible by three in the integer-multiple sense.",
+      "definitions": "The Lean expression takes the coefficient of the difference between a square and the sum of X squared and twice A substituted at X cubed.",
+      "dependencies": "The fixed result reduces the source equation in characteristic three and uses Frobenius on the integral series.",
+      "hypotheses": "The same IsGF condition fixes the generating equation. Integrality follows from the proof.",
+      "nonvacuity": "The normalized solution constructed upstream realizes the displayed congruence.",
+      "quantifiers": "The congruence holds for every normalized rational solution, at each natural index.",
+      "scope_and_credit": "Paul D. Hanna added Formula (4.b) in OEIS revision 5 on October 26, 2025. Revision 8 preserves the conjecture label.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the coefficient vanishes and the witness is zero. Positive degrees retain the same quantifier.",
+      "clause": "all-coefficients-integer-multiple",
+      "conclusion": "The equality to (3 : ℚ) * (m : ℚ) expresses the original coefficientwise congruence.",
+      "definitions": "Nonnegative integer indices correspond to Lean natural numbers, and the witness is cast from the integers to the rationals.",
+      "dependencies": "Integer witness and rational coefficient equality.",
+      "hypotheses": "No extra coefficient cutoff, choice of solution or integral-coefficient assumption.",
+      "nonvacuity": "The upstream declaration proves divisibility at every natural degree after identifying every rational solution with the integral construction.",
+      "quantifiers": "For each series and n ≥ 0 the integer witness may depend on the series and on n.",
+      "scope_and_credit": "The frozen bilingual statements unpack the full formal power series congruence in Hanna's Formula (4.b).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d5a48d723b2e41bbf5e3058b2144cc795a96bbac86c6ed49a002b8b7edf7a746",
+  "repository": "lean4human/L4H-20261208-084639-5615-OEISA389475HannaFormulaFourB",
+  "reviewer_operation": "site-review-4zDrEuTxIsQjYRVk59ZIniQhux2-CMcqsQP4ReIDUsw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A389475 revision 8 gives Formula (4.b) verbatim and supplies the binding equation in Formula (1) and normalization in the offset and displayed expansion. The history diff identifies Hanna's revision 5 as the addition of (4.b). The frozen English and Chinese statements retain the square, x^2 correction, factor 2, cubic substitution, modulus 3 and all coefficient indices. The Lean target includes existence and applies the congruence to any rational solution of exactly the normalized equation. The integral construction and uniqueness at the pinned TrureTuring commit justify the treatment of Hanna's implicit source series. The neighboring cube congruence is Formula (4.a) and uses a different coefficient expression.",
+  "source_digest": "7db175bb9667dc6289cdfa5f6b03da923d1b0a49e20c43fc79cc2eceef37e060",
+  "target_id": "proposition"
+}
