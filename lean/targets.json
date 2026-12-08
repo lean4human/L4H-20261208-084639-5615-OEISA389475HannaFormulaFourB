@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-084639-5615-OEISA389475HannaFormulaFourB",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Show that a normalized series satisfying the generating equation exists and that every such series satisfies the coefficientwise congruence\n$$A(x)^2\\equiv x^2+2A(x^3)\\pmod{3}.$$ In other words, for every such series and every integer $n\\ge 0$, there is an integer $m\\in\\mathbb{Z}$ such that\n$$[x^n]\\bigl(A(x)^2-x^2-2A(x^3)\\bigr)=3m.$$",
+          "title": "Hanna’s square congruence modulo 3 in OEIS A389475, Formula (4.b)",
+          "value": "The congruence determines the residues of all coefficients of the squared series from the term $x^2$ and twice the coefficients of the original series after substituting $x^3$."
+        },
+        "zh": {
+          "statement": "证明满足生成方程的归一化级数存在，且每个这样的级数都满足逐系数同余\n$$A(x)^2\\equiv x^2+2A(x^3)\\pmod{3}.$$ 也就是说，对每个这样的级数和每个整数 $n\\ge 0$，都存在整数 $m\\in\\mathbb{Z}$ 使得\n$$[x^n]\\bigl(A(x)^2-x^2-2A(x^3)\\bigr)=3m.$$",
+          "title": "Hanna 在 OEIS A389475 第（4.b）式提出的平方模 3 同余",
+          "value": "这条同余由原级数代入 $x^3$ 后的系数的两倍及 $x^2$ 项确定平方级数在所有次数上的系数模 3 余数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A389475, revision 8, Formula (%F), (4.b). The generating equation is in Formula (1), with normalization in Example (%e) and Offset (%O).",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna proposed Formula (4.b) in OEIS A389475 on October 26, 2025. The TrureTuring project proves the full normalized coefficientwise statement in D5.S1.Recurrence.Invariants.HannaTripleSquareFrobeniusModThree.FormulaFourB.resultFourB at commit 83f09341cbb0bcc9a12ebf34cc5329ef751faf20.",
+        "revision": "6d9c491e39dee39ce86b3165614953e35894abae",
+        "sha256": "7db175bb9667dc6289cdfa5f6b03da923d1b0a49e20c43fc79cc2eceef37e060"
+      },
+      "state": "preparing",
+      "target_digest": "e363149e83f24957f107f404d444390863707caa5dbc2124b0fd73c0029785be"
+    }
+  }
 }
